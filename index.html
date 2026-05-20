@@ -1,67 +1,652 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
+
 <head>
-  <meta charset="UTF-8">
-  <title>Astros wallpaper</title>
 
-  <style>
-    body {
-      background: black;
-      color: #00aaff;
-      text-align: center;
-      font-family: Arial;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    h1 {
-      margin: 20px;
-    }
+<title>نور القرآن</title>
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 15px;
-      padding: 20px;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 
-    .gallery img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 2px solid #333;
-      transition: 0.3s;
-    }
+<style>
 
-    .gallery img:hover {
-      transform: scale(1.05);
-      border-color: #00aaff;
-    }
-  </style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+background:#000;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+padding:30px;
+text-align:center;
+background:linear-gradient(to bottom,#111,#000);
+border-bottom:1px solid #d4af37;
+}
+
+h1{
+color:#d4af37;
+font-size:45px;
+}
+
+.subtitle{
+margin-top:10px;
+color:#bbb;
+}
+
+.container{
+width:92%;
+max-width:1300px;
+margin:auto;
+padding:25px 0 120px;
+}
+
+.search-box{
+display:flex;
+gap:10px;
+margin-bottom:30px;
+}
+
+.search-box input{
+flex:1;
+padding:18px;
+border:none;
+border-radius:15px;
+background:#111;
+color:white;
+font-size:17px;
+outline:none;
+}
+
+.search-box button{
+padding:18px 28px;
+border:none;
+border-radius:15px;
+background:#d4af37;
+font-weight:bold;
+cursor:pointer;
+}
+
+.surah-list{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.surah-card{
+background:#0b0b0b;
+padding:25px;
+border-radius:20px;
+border:1px solid rgba(212,175,55,.25);
+cursor:pointer;
+transition:.3s;
+}
+
+.surah-card:hover{
+transform:translateY(-5px);
+}
+
+.surah-card h2{
+color:#d4af37;
+margin-bottom:10px;
+}
+
+.viewer{
+display:none;
+margin-top:40px;
+}
+
+.viewer.active{
+display:block;
+}
+
+.viewer h3{
+text-align:center;
+font-size:40px;
+margin-bottom:30px;
+color:#d4af37;
+}
+
+.ayah{
+background:#070707;
+padding:25px;
+border-radius:25px;
+margin-bottom:25px;
+border-right:5px solid #d4af37;
+}
+
+.ayah-text{
+font-size:32px;
+line-height:2.3;
+}
+
+.meta{
+margin-top:15px;
+color:#d4af37;
+font-size:15px;
+}
+
+.tafsir{
+margin-top:20px;
+background:#03251a;
+padding:20px;
+border-radius:18px;
+line-height:2;
+font-size:18px;
+}
+
+.similar{
+margin-top:20px;
+background:#181200;
+padding:20px;
+border-radius:18px;
+line-height:2;
+font-size:17px;
+border:1px solid rgba(212,175,55,.2);
+}
+
+.similar-item{
+padding:12px;
+margin-bottom:12px;
+background:rgba(255,255,255,.03);
+border-radius:14px;
+}
+
+.similar-meta{
+margin-top:8px;
+color:#d4af37;
+font-size:14px;
+}
+
+.loading{
+text-align:center;
+padding:60px;
+font-size:25px;
+color:#d4af37;
+}
+
+.bottom-bar{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#050505;
+padding:15px;
+display:flex;
+justify-content:space-around;
+border-top:1px solid rgba(212,175,55,.2);
+}
+
+.bottom-item{
+text-align:center;
+color:#d4af37;
+}
+
+.bottom-item div{
+font-size:24px;
+margin-bottom:5px;
+}
+
+</style>
+
 </head>
 
 <body>
 
-  <h1>Astros wallpaper</h1>
+<header>
 
-  <div class="gallery" id="gallery"></div>
+<h1>نور القرآن</h1>
 
-  <script>
-    const gallery = document.getElementById("gallery");
+<p class="subtitle">
+القرآن الكريم مع التفسير والمتشابهات
+</p>
 
-    // يقرأ الصور من 1 إلى 70
-    for (let i = 1; i <= 81; i++) {
-      let img = document.createElement("img");
-      img.src = "images/" + i + ".jpg";
-      img.alt = "img " + i;
+</header>
 
-      // إذا الصورة ما لقاها يخفيها
-      img.onerror = function () {
-        this.style.display = "none";
-      };
+<div class="container">
 
-      gallery.appendChild(img);
-    }
-  </script>
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="ابحث عن سورة أو آية..."
+>
+
+<button onclick="searchAyah()">
+بحث
+</button>
+
+</div>
+
+<div class="surah-list" id="surahList"></div>
+
+<div class="viewer" id="viewer"></div>
+
+</div>
+
+<div class="bottom-bar">
+
+<div class="bottom-item">
+<div>🏠</div>
+الرئيسية
+</div>
+
+<div class="bottom-item">
+<div>📖</div>
+القرآن
+</div>
+
+<div class="bottom-item">
+<div>🔎</div>
+البحث
+</div>
+
+</div>
+
+<script>
+
+const quran = [];
+
+const wordIndex = {};
+
+const surahList =
+document.getElementById('surahList');
+
+const viewer =
+document.getElementById('viewer');
+
+const searchInput =
+document.getElementById('searchInput');
+
+function normalizeArabic(text){
+
+return text
+
+.replace(/[إأآا]/g,'ا')
+.replace(/ى/g,'ي')
+.replace(/ؤ/g,'و')
+.replace(/ئ/g,'ي')
+.replace(/ة/g,'ه')
+.replace(/[ًٌٍَُِّْ]/g,'')
+.toLowerCase();
+
+}
+
+async function loadQuran(){
+
+surahList.innerHTML =
+'<div class="loading">جاري تحميل القرآن الكريم...</div>';
+
+try{
+
+const quranResponse =
+await fetch(
+'https://api.alquran.cloud/v1/quran/quran-uthmani'
+);
+
+const tafsirResponse =
+await fetch(
+'https://api.alquran.cloud/v1/quran/ar.muyassar'
+);
+
+const quranData =
+await quranResponse.json();
+
+const tafsirData =
+await tafsirResponse.json();
+
+quran.length = 0;
+
+quranData.data.surahs.forEach((surah,index)=>{
+
+const tafsirSurah =
+tafsirData.data.surahs[index];
+
+quran.push({
+
+name:surah.name,
+
+number:surah.number,
+
+ayahs:surah.ayahs.map((ayah,i)=>({
+
+text:ayah.text,
+
+tafsir:
+tafsirSurah?.ayahs[i]?.text ||
+'لا يوجد تفسير',
+
+number:i+1
+
+}))
+
+});
+
+});
+
+buildIndex();
+
+renderSurahs();
+
+}catch(error){
+
+console.error(error);
+
+surahList.innerHTML =
+'<div class="loading">فشل تحميل القرآن</div>';
+
+}
+
+}
+
+function buildIndex(){
+
+quran.forEach((surah)=>{
+
+surah.ayahs.forEach((ayah)=>{
+
+const words =
+normalizeArabic(ayah.text)
+.split(' ');
+
+words.forEach(word=>{
+
+if(word.length < 3) return;
+
+if(!wordIndex[word]){
+
+wordIndex[word] = [];
+
+}
+
+wordIndex[word].push({
+
+text:ayah.text,
+
+surah:surah.name,
+
+ayahNumber:ayah.number
+
+});
+
+});
+
+});
+
+});
+
+}
+
+function renderSurahs(){
+
+surahList.innerHTML = '';
+
+quran.forEach((surah,index)=>{
+
+const card =
+document.createElement('div');
+
+card.className = 'surah-card';
+
+card.innerHTML = `
+
+<h2>${surah.name}</h2>
+
+<p>
+عدد الآيات:
+${surah.ayahs.length}
+</p>
+
+`;
+
+card.onclick = ()=> openSurah(index);
+
+surahList.appendChild(card);
+
+});
+
+}
+
+function generateSimilarAyahs(currentText){
+
+const normalized =
+normalizeArabic(currentText);
+
+const words =
+normalized.split(' ');
+
+const results = [];
+
+const used = new Set();
+
+words.forEach(word=>{
+
+if(word.length < 3) return;
+
+const matches =
+wordIndex[word] || [];
+
+matches.forEach(item=>{
+
+if(
+normalizeArabic(item.text)
+=== normalized
+){
+
+return;
+
+}
+
+const key =
+item.surah + item.ayahNumber;
+
+if(used.has(key)) return;
+
+used.add(key);
+
+results.push(item);
+
+});
+
+});
+
+if(results.length === 0){
+
+return 'لا توجد متشابهات';
+
+}
+
+return results
+.slice(0,5)
+.map(item=>`
+
+<div class="similar-item">
+
+${item.text}
+
+<div class="similar-meta">
+
+سورة ${item.surah}
+— الآية ${item.ayahNumber}
+
+</div>
+
+</div>
+
+`)
+.join('');
+
+}
+
+function createAyahHTML(
+ayah,
+surahName
+){
+
+const similar =
+generateSimilarAyahs(ayah.text);
+
+return `
+
+<div class="ayah">
+
+<div class="ayah-text">
+${ayah.text}
+</div>
+
+<div class="meta">
+سورة ${surahName}
+— الآية ${ayah.number}
+</div>
+
+<div class="tafsir">
+
+<b>التفسير:</b>
+
+<br><br>
+
+${ayah.tafsir}
+
+</div>
+
+<div class="similar">
+
+<b>المتشابهات:</b>
+
+<br><br>
+
+${similar}
+
+</div>
+
+</div>
+
+`;
+
+}
+
+function openSurah(index){
+
+const surah = quran[index];
+
+viewer.classList.add('active');
+
+let html =
+`<h3>سورة ${surah.name}</h3>`;
+
+surah.ayahs.forEach((ayah)=>{
+
+html += createAyahHTML(
+ayah,
+surah.name
+);
+
+});
+
+viewer.innerHTML = html;
+
+window.scrollTo({
+
+top:viewer.offsetTop,
+
+behavior:'smooth'
+
+});
+
+}
+
+function searchAyah(){
+
+const value =
+searchInput.value.trim();
+
+if(value === '') return;
+
+const keyword =
+normalizeArabic(value);
+
+let html =
+`<h3>نتائج البحث</h3>`;
+
+let found = 0;
+
+quran.forEach((surah)=>{
+
+surah.ayahs.forEach((ayah)=>{
+
+if(
+
+normalizeArabic(ayah.text)
+.includes(keyword)
+
+||
+
+normalizeArabic(surah.name)
+.includes(keyword)
+
+){
+
+found++;
+
+html += createAyahHTML(
+ayah,
+surah.name
+);
+
+}
+
+});
+
+});
+
+if(found === 0){
+
+html += `
+<div class="ayah">
+لم يتم العثور على نتائج
+</div>
+`;
+
+}
+
+viewer.classList.add('active');
+
+viewer.innerHTML = html;
+
+window.scrollTo({
+
+top:viewer.offsetTop,
+
+behavior:'smooth'
+
+});
+
+}
+
+searchInput.addEventListener(
+'keydown',
+(e)=>{
+
+if(e.key === 'Enter'){
+
+searchAyah();
+
+}
+
+});
+
+loadQuran();
+
+</script>
 
 </body>
 </html>
